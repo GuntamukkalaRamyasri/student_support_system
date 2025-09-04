@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Students List</title>
+</head>
+<body style="font-family: Arial, sans-serif; padding: 20px; background: #f9f9fb;">
+  <h1 style="color: #2c3e50;">All Students</h1>
+  <a href="{{ url_for('add_student_form') }}" style="color: white; background-color: #3751fe; padding: 8px 12px; border-radius: 4px; text-decoration: none;">Add New Student</a>
+  <br><br>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <ul style="color: green;">
+        {% for message in messages %}
+          <li>{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  {% endwith %}
+
+  {% if students %}
+    <table style="width: 100%; border-collapse: collapse; background: white;">
+      <thead>
+      <tr>
+        <th style="border: 1px solid #ddd; padding: 8px;">Name</th>
+        <th style="border: 1px solid #ddd; padding: 8px;">Email</th>
+      </tr>
+      </thead>
+      <tbody>
+      {% for student in students %}
+        <tr>
+          <td style="border: 1px solid #ddd; padding: 8px;">{{ student['name'] }}</td>
+          <td style="border: 1px solid #ddd; padding: 8px;">{{ student['email'] }}</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>No students found.</p>
+  {% endif %}
+</body>
+</html>
